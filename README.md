@@ -25,10 +25,15 @@ If you play ETS2 with big map mods (like ProMods, RoExtended, RusMap, etc.) or h
 ## Video Comparisons (54-Mod Mega-Map Profile)
 
 ### Main Menu → In-Game Menu
+https://github.com/user-attachments/assets/bc963439-4a9a-4c69-871f-687f6ae647ea
 
 ### In-Game Save Load
+https://github.com/user-attachments/assets/c28787e7-de32-41e0-a8c3-d5f33c958dcf
 
 ### Convoy Session Host
+https://github.com/user-attachments/assets/b1e6ad0e-73ed-417b-bc21-f55b4a11dbc5
+
+
 
 ---
 

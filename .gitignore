@@ -1,0 +1,8 @@
+dist/
+*.dll
+*.bin
+*.log
+*.tmp
+*.pdb
+*.obj
+*.o

@@ -6,6 +6,8 @@ Native x64 C++20 performance & reliability plugin for **Euro Truck Simulator 2**
 
 Zero external runtime dependencies (statically linked C/C++ runtime + standard Windows `kernel32.dll` / `bcrypt.dll`).
 
+> **Download:** [**Latest Release**](https://github.com/buggy418/ETS2-Optimizer/releases/latest)
+
 ---
 
 ## Quick Guide
@@ -58,12 +60,13 @@ https://github.com/user-attachments/assets/b1e6ad0e-73ed-417b-bc21-f55b4a11dbc5
 
 ## Installation (Takes 30 Seconds)
 
-1. Open Steam, right-click **Euro Truck Simulator 2** → **Manage** → **Browse local files**.
-2. Open **`bin`** → **`win_x64`** → **`plugins`** *(if there is no `plugins` folder, create one)*.
-3. Copy **`ETS2-Optimizer.dll`** into the `plugins` folder.
+1. Download **`ETS2-Optimizer.dll`** from the [**Latest Release**](https://github.com/buggy418/ETS2-Optimizer/releases/latest).
+2. Open Steam, right-click **Euro Truck Simulator 2** → **Manage** → **Browse local files**.
+3. Open **`bin`** → **`win_x64`** → **`plugins`** *(if there is no `plugins` folder, create one)*.
+4. Copy **`ETS2-Optimizer.dll`** into the `plugins` folder.
    - *(Optional, if you want to load saves while in a Convoy)* Open `Documents\Euro Truck Simulator 2\config.cfg` in Notepad, find `g_convoy_allow_load`, and change `"0"` to `"1"`.
-4. Launch the game. ETS2 will show a normal popup saying *"Requesting to use advanced SDK features"* - click **OK**.
-5. **To remove it anytime:** Just delete `ETS2-Optimizer.dll` (and the `ETS2*.bin` / `.log` files next to it).
+5. Launch the game. ETS2 will show a normal popup saying *"Requesting to use advanced SDK features"* - click **OK**.
+6. **To remove it anytime:** Just delete `ETS2-Optimizer.dll` (and the `ETS2*.bin` / `.log` files next to it).
 
 ### Why is the FIRST launch longer?
 - **The very first time you load your profile will take longer - this is completely normal!**

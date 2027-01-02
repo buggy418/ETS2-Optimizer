@@ -77,13 +77,13 @@ https://github.com/user-attachments/assets/b1e6ad0e-73ed-417b-bc21-f55b4a11dbc5
 ---
 
 <details>
-<summary><strong>Technical Deep Dive - What It Optimizes (48 Active Hooks &amp; Patches)</strong></summary>
+<summary><strong>Technical Deep Dive - What It Optimizes (49 Active Hooks &amp; Patches)</strong></summary>
 
-## What It Optimizes (48 Active Hooks & Patches)
+## What It Optimizes (49 Active Hooks & Patches)
 
 ### 1. Instant Save-to-Save Jumping (`< 1 s`)
 - **Pure Static-Map `.navcache` Keying (`RVA 0x009391c0`, `0x009394d0`):** Keys `.navcache` strictly on `game version + static road graph + static route data` (`_<hash>.navcache`) and caches the static-map SHA-256 in RAM (`0.00 ms` on in-game jumps). All saves on the same DLCs & map mods share one cache; rebuilds only happen when a DLC, map mod, load order, or game version changes.
-- **Same-Static-Map Delta Fallback (`RVA 0x009395c0`):** When two saves on the same map differ slightly in active companies/ferries, loads all matching edges directly from RAM while filtering removed UIDs (`DELTA-HIT` in ~280 ms instead of a 90 s rebuild).
+- **Same-Static-Map Delta Fallback (`RVA 0x009395c0`, `0x0079ed20`):** When two saves on the same map differ slightly in active companies/ferries, safely flushes deferred refcounts before rollback and loads all matching edges directly from RAM while filtering removed UIDs (`DELTA-HIT` in ~280 ms instead of a 90 s rebuild).
 - **2-Slot RAM LRU + Bulk `mem_file_t` (`RVA 0x00114b60`):** Bulk-reads the 152 MB `.navcache` in one shot (~45-55 ms) and serves subsequent jumps from RAM with **0 ms disk I/O**.
 - **Bulk-Read + $O(1)$ UID Hash Table (`RVA 0x00a9a0f0`, `0x00a9abb0`):** Replaces ~40M virtual reads, ~160M binary-search calls, and ~40M redundant atomic refcounts during company/ferry nav loading (2,005 ms → ~134 ms).
 

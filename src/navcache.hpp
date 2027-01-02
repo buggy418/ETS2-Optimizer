@@ -514,7 +514,7 @@ uint64_t detour_company_nav_load(void* self, void* file, PrismArray<void*>* sort
         dst[i].pad = 0;
     }
     arr->size = needed;
-    if (!g_in_navcache_load) g_uid_cache.flush_refcounts();
+    if (!g_in_navcache_load || !g_hook_navclear.installed) g_uid_cache.flush_refcounts();
     return 1;
 }
 
@@ -570,8 +570,13 @@ uint64_t detour_ferry_nav_load(void* self, void* file, PrismArray<void*>* sorted
         dst[i].pad2 = 0;
     }
     arr->size = needed;
-    if (!g_in_navcache_load) g_uid_cache.flush_refcounts();
+    if (!g_in_navcache_load || !g_hook_navclear.installed) g_uid_cache.flush_refcounts();
     return 1;
+}
+
+void detour_navcache_clear_entities(void* rcx, void* entities) {
+    g_uid_cache.flush_refcounts();
+    g_hook_navclear.orig<fn_navcache_clear_t>()(rcx, entities);
 }
 
 static inline void sha_update(void* sha, const void* data, uint64_t len) {

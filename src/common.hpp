@@ -227,6 +227,7 @@ constexpr uintptr_t RVA_ECON_4AB6D0        = 0x004ab6d0;
 constexpr uintptr_t RVA_COLLECT_TARGETS    = 0x007bcc20;
 constexpr uintptr_t RVA_SKILL_MAX_DIST     = 0x00815f60;
 constexpr uintptr_t RVA_TARGET_EXTRA_FLT   = 0x0078e840;
+constexpr uintptr_t RVA_NAVCACHE_CLEAR_ENTITIES = 0x0079ed20;
 
 scs_log_t g_scs_log = nullptr;
 FILE* g_log_file = nullptr;
@@ -418,6 +419,7 @@ using fn_collect_targets_t    = uint64_t (*)(void* src_comp, void* out_arr, void
                                              void* cargo, const uint64_t* req_tok, float pref_dist, void* extra_flt);
 using fn_skill_max_dist_t     = float (*)(void* skills);
 using fn_target_extra_flt_t   = uint8_t (*)(void* flt, void* src_comp, void* dst_comp, uint8_t flag);
+using fn_navcache_clear_t     = void (*)(void* rcx, void* entities);
 
 uintptr_t            g_exe_base       = 0;
 fn_string_insert_t   g_string_insert  = nullptr;
@@ -446,6 +448,7 @@ TrampolineHook g_hook_sort     {"FUN_140a99070 (NavCostSortRemap)"};
 TrampolineHook g_hook_navpath  {"FUN_1409391c0 (NavCachePath)"};
 TrampolineHook g_hook_navhash  {"FUN_1409394d0 (NavCacheStableHash)"};
 TrampolineHook g_hook_navload  {"FUN_1409395c0 (NavCacheLoad)"};
+TrampolineHook g_hook_navclear {"FUN_14079ed20 (NavCacheClearFlush)"};
 TrampolineHook g_hook_navgen   {"FUN_140939960 (NavCacheGenerate)"};
 TrampolineHook g_hook_cargo    {"FUN_1406f95d0 (CompanyCargoAssign)"};
 TrampolineHook g_hook_compnav  {"FUN_140a9a0f0 (CompanyNavBulkLoad)"};

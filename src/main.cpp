@@ -49,6 +49,7 @@ void install_all_optimizations() {
     static const uint8_t sig_navpath[]  = {0x48,0x8b,0xc4, 0x4c,0x89,0x48,0x20, 0x55, 0x41,0x57, 0x48,0x8d,0xa8,0x48,0xfe,0xff,0xff};
     static const uint8_t sig_navhash[]  = {0x48,0x89,0x5c,0x24,0x08, 0x48,0x89,0x6c,0x24,0x10, 0x48,0x89,0x74,0x24,0x18};
     static const uint8_t sig_navload[]  = {0x4c,0x89,0x44,0x24,0x18, 0x48,0x89,0x54,0x24,0x10, 0x55, 0x53, 0x57, 0x41,0x55};
+    static const uint8_t sig_navclear[] = {0x48,0x89,0x5c,0x24,0x08, 0x57, 0x48,0x83,0xec,0x20, 0x48,0x8b,0x5a,0x08};
     static const uint8_t sig_navgen[]   = {0x48,0x89,0x5c,0x24,0x18, 0x55, 0x56, 0x57, 0x41,0x56, 0x41,0x57, 0x48,0x83,0xec,0x70};
     static const uint8_t sig_cargo[]    = {0x48,0x89,0x4c,0x24,0x08, 0x55, 0x53, 0x56, 0x57, 0x41,0x54, 0x41,0x56, 0x48,0x8d,0xac,0x24,0x28,0xf6,0xff,0xff};
     static const uint8_t sig_entnav[]   = {0x48,0x89,0x5c,0x24,0x08, 0x4c,0x89,0x44,0x24,0x18, 0x48,0x89,0x54,0x24,0x10};
@@ -92,6 +93,7 @@ void install_all_optimizations() {
     if (g_hook_navpath.install(base, RVA_NAVCACHE_PATH, sig_navpath, sizeof(sig_navpath), 17, reinterpret_cast<void*>(&detour_navcache_path))) ++ok_count;
     if (g_hook_navhash.install(base, RVA_NAVCACHE_HASH, sig_navhash, sizeof(sig_navhash), 15, reinterpret_cast<void*>(&detour_navcache_hash))) ++ok_count;
     if (g_hook_navload.install(base, RVA_NAVCACHE_LOAD, sig_navload, sizeof(sig_navload), 15, reinterpret_cast<void*>(&detour_navcache_load))) ++ok_count;
+    if (g_hook_navclear.install(base, RVA_NAVCACHE_CLEAR_ENTITIES, sig_navclear, sizeof(sig_navclear), 14, reinterpret_cast<void*>(&detour_navcache_clear_entities))) ++ok_count;
     if (g_hook_navgen.install(base, RVA_NAVCACHE_GENERATE, sig_navgen, sizeof(sig_navgen), 16, reinterpret_cast<void*>(&detour_navcache_generate))) ++ok_count;
     if (g_hook_cargo.install(base, RVA_CARGO_ASSIGN, sig_cargo, sizeof(sig_cargo), 21, reinterpret_cast<void*>(&detour_cargo_assign))) ++ok_count;
     if (g_hook_compnav.install(base, RVA_COMPANY_NAV_LOAD, sig_entnav, sizeof(sig_entnav), 15, reinterpret_cast<void*>(&detour_company_nav_load))) ++ok_count;
@@ -222,7 +224,7 @@ void install_all_optimizations() {
                 static_cast<unsigned long long>(RVA_CONVOY_INIT_CHK));
     }
 
-    log_msg(SCS_LOG_TYPE_message, "Active optimizations installed: %d / 48", ok_count);
+    log_msg(SCS_LOG_TYPE_message, "Active optimizations installed: %d / 49", ok_count);
 }
 
 void uninstall_all_optimizations() {
@@ -337,6 +339,7 @@ void uninstall_all_optimizations() {
     g_hook_compnav.uninstall();
     g_hook_cargo.uninstall();
     g_hook_navgen.uninstall();
+    g_hook_navclear.uninstall();
     g_hook_navload.uninstall();
     g_hook_navhash.uninstall();
     g_hook_navpath.uninstall();
